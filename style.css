@@ -242,6 +242,17 @@ p{margin:0 0 1.1em}
 
 /* Quotes */
 .quotes{columns:3 280px;column-gap:1.25rem}
+.trustpilot-callout{display:grid;grid-template-columns:auto 1fr auto;gap:1.25rem;align-items:center;margin-block-end:1.25rem;padding:1.1rem 1.25rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.trustpilot-callout__brand{display:flex;flex-direction:column;gap:.15rem;line-height:1.2}
+.trustpilot-callout__brand strong{font-size:.95rem}
+.trustpilot-stars{color:#fff;background:#00B67A;letter-spacing:.08em;padding:.28rem .42rem;border-radius:3px;font-size:.78rem;line-height:1}
+.trustpilot-callout p{margin:0;color:var(--text-soft)}
+.trustpilot-callout a{font-weight:700;color:var(--brand-deep);text-decoration:none;white-space:nowrap}
+.trustpilot-callout a:hover,.trustpilot-callout a:focus-visible{text-decoration:underline}
+@media (max-width:760px){
+ .trustpilot-callout{grid-template-columns:1fr;gap:.55rem}
+ .trustpilot-callout__brand{flex-direction:row;align-items:center;gap:.65rem}
+}
 .quote{break-inside:avoid;margin:0 0 1.25rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.5rem;box-shadow:var(--shadow)}
 .quote p{font-size:1rem;margin-block-end:.9rem}
 .quote footer{display:flex;align-items:center;gap:.65rem;font-size:.88rem;color:var(--text-soft)}
