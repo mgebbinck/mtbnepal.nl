@@ -229,9 +229,9 @@
     <img class="hero__bg" src="images/hero-himalaya-trail.jpg" alt="Mountainbiken op een bergpad in Nepal met uitzicht op de Himalaya">
     <div class="wrap hero__inner">
       <div class="hero__badges">
-        <span class="badge is-live">22–30 oktober 2027 · inschrijving open</span>
         <span class="badge">Volledig verzorgd</span>
         <span class="badge">Nepalese gidsen en Nederlandse reisleiding</span>
+        <span class="badge">Persoonlijke reiservaring in een kleine groep</span>
       </div>
       <h1>Fietsreizen in Nepal<em>MTB &amp; Gravel in de Himalaya</em></h1>
       <p>Twee reizen, ieder met een eigen accent. De culturele mountainbikereis rondom de Kathmandu vallei is toegankelijk. De gravel expeditie naar Upper Mustang is extreem.</p>
@@ -477,7 +477,7 @@
             <div><h3>Michel Gebbinck</h3><small>Reisleider mountainbike</small></div>
           </div>
           <p>Michel heeft mountainbikereizen gemaakt in Nepal, Spanje, Zwitserland, Oostenrijk, Italië, Frankrijk en Nederland, en hij heeft een jaar in Belize en Peru gewoond.</p>
-          <p>Hij werkt primair als zelfstandig IT-consultant in Nederland en begeleidt daarnaast de Nepalreizen van Marion. Als partner van Marion heeft hij deze mountainbikereizen sinds 2022 ontwikkeld met lokale experts.</p>
+          <p>Hij werkt primair als <a href="https://www.linkedin.com/in/michelgebbinck/" target="_blank" rel="noopener">zelfstandig IT-consultant</a> in Nederland en begeleidt daarnaast de Nepalreizen van Marion. Als partner van Marion heeft hij deze mountainbikereizen sinds 2022 ontwikkeld met lokale experts.</p>
         </div>
         <div class="person">
           <div class="person__top">
@@ -532,7 +532,8 @@
   <div class="wrap">
     <div>
       <strong>MTB &amp; Gravel Nepal</strong> — volledig verzorgde fietsreizen in Nepal.<br>
-      MTB Nepal is een product van Marion Werger Nepal Reizen.
+      MTB Nepal is een product van Marion Werger Nepal Reizen.<br>
+      <a href="https://nl.trustpilot.com/review/mtbnepal.nl" target="_blank" rel="noopener">Deelnemers beoordelen de reis met 5*</a>
     </div>
     <div>© 2026 MTB Nepal — Alle rechten voorbehouden · <a href="reisvoorwaarden.pdf" target="_blank" rel="noopener">Reisvoorwaarden</a> · <a href="privacy.html">Privacyverklaring</a></div>
   </div>
@@ -553,7 +554,35 @@
   function close() { toggle.checked = false; }
 
   nav.addEventListener('click', function (e) {
-    if (e.target.closest('.nav-links a')) close();
+    var link = e.target.closest('.nav-links a');
+    if (!link) return;
+
+    var targetUrl = new URL(link.href, window.location.href);
+    if (toggle.checked &&
+        targetUrl.origin === window.location.origin &&
+        targetUrl.pathname === window.location.pathname &&
+        targetUrl.search === window.location.search &&
+        targetUrl.hash) {
+      var target = document.getElementById(decodeURIComponent(targetUrl.hash.slice(1)));
+      if (target) {
+        e.preventDefault();
+        close();
+        if (window.location.hash !== targetUrl.hash) {
+          window.history.pushState(null, '', targetUrl.hash);
+        }
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () {
+            target.scrollIntoView({
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+              block: 'start'
+            });
+          });
+        });
+        return;
+      }
+    }
+
+    close();
   });
 
   document.addEventListener('click', function (e) {

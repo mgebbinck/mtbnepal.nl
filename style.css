@@ -403,6 +403,10 @@ p{margin:0 0 1.1em}
   inline-size:100%;aspect-ratio:4/3;object-fit:cover;
   border-radius:12px;border:1px solid var(--line);background:var(--surface-alt);
 }
+.day__photos .day__photo--panorama img{aspect-ratio:auto}
+.day__photos .day__photo--portrait img{object-fit:cover;object-position:center top}
+.day__photos .day__photo--bridge img{object-position:center 70%}
+.day__photos .day__photo--encounter img{object-position:center 25%}
 .day__photos figcaption{
   font-size:.8rem;color:var(--text-soft);margin-block-start:.4rem;line-height:1.4;
 }

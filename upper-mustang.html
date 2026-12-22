@@ -180,6 +180,7 @@
       <div class="btn-row">
         <a class="btn btn--primary" href="#programma">Bekijk het dagprogramma</a>
         <a class="btn btn--ghost" href="#kosten">Kosten</a>
+        <a class="btn btn--ghost" href="index.html#conditie">Fitheid en conditie</a>
       </div>
     </div>
   </section>
@@ -572,6 +573,17 @@
     </div>
   </section>
 
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Fitheid</span>
+        <h2>Fitheid en conditie</h2>
+        <p class="lead">Lees meer over de fitheidseisen voor beide fietsreizen.</p>
+        <a class="btn btn--dark" href="index.html#conditie">Bekijk fitheid en conditie</a>
+      </div>
+    </div>
+  </section>
+
   <!-- OPROEP -->
   <section class="section section--alt">
     <div class="wrap">
@@ -594,7 +606,8 @@
   <div class="wrap">
     <div>
       <strong>MTB &amp; Gravel Nepal</strong> — volledig verzorgde fietsreizen in Nepal.<br>
-      MTB Nepal is een product van Marion Werger Nepal Reizen.
+      MTB Nepal is een product van Marion Werger Nepal Reizen.<br>
+      <a href="https://nl.trustpilot.com/review/mtbnepal.nl" target="_blank" rel="noopener">Deelnemers beoordelen de reis met 5*</a>
     </div>
     <div>© 2026 MTB Nepal — Alle rechten voorbehouden · <a href="reisvoorwaarden.pdf" target="_blank" rel="noopener">Reisvoorwaarden</a> · <a href="privacy.html">Privacyverklaring</a></div>
   </div>
@@ -615,7 +628,35 @@
   function close() { toggle.checked = false; }
 
   nav.addEventListener('click', function (e) {
-    if (e.target.closest('.nav-links a')) close();
+    var link = e.target.closest('.nav-links a');
+    if (!link) return;
+
+    var targetUrl = new URL(link.href, window.location.href);
+    if (toggle.checked &&
+        targetUrl.origin === window.location.origin &&
+        targetUrl.pathname === window.location.pathname &&
+        targetUrl.search === window.location.search &&
+        targetUrl.hash) {
+      var target = document.getElementById(decodeURIComponent(targetUrl.hash.slice(1)));
+      if (target) {
+        e.preventDefault();
+        close();
+        if (window.location.hash !== targetUrl.hash) {
+          window.history.pushState(null, '', targetUrl.hash);
+        }
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () {
+            target.scrollIntoView({
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+              block: 'start'
+            });
+          });
+        });
+        return;
+      }
+    }
+
+    close();
   });
 
   document.addEventListener('click', function (e) {
