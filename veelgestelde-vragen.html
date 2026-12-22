@@ -652,7 +652,35 @@
   function close() { toggle.checked = false; }
 
   nav.addEventListener('click', function (e) {
-    if (e.target.closest('.nav-links a')) close();
+    var link = e.target.closest('.nav-links a');
+    if (!link) return;
+
+    var targetUrl = new URL(link.href, window.location.href);
+    if (toggle.checked &&
+        targetUrl.origin === window.location.origin &&
+        targetUrl.pathname === window.location.pathname &&
+        targetUrl.search === window.location.search &&
+        targetUrl.hash) {
+      var target = document.getElementById(decodeURIComponent(targetUrl.hash.slice(1)));
+      if (target) {
+        e.preventDefault();
+        close();
+        if (window.location.hash !== targetUrl.hash) {
+          window.history.pushState(null, '', targetUrl.hash);
+        }
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () {
+            target.scrollIntoView({
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+              block: 'start'
+            });
+          });
+        });
+        return;
+      }
+    }
+
+    close();
   });
 
   document.addEventListener('click', function (e) {
