@@ -407,6 +407,8 @@ p{margin:0 0 1.1em}
 .day__photos .day__photo--portrait img{object-fit:cover;object-position:center top}
 .day__photos .day__photo--bridge img{object-position:center 70%}
 .day__photos .day__photo--encounter img{object-position:center 25%}
+.day__photos .day__photo--portrait-aligned{inline-size:50.75%;justify-self:center}
+.day__photos .day__photo--portrait-aligned img{aspect-ratio:auto;object-fit:contain}
 .day__photos figcaption{
   font-size:.8rem;color:var(--text-soft);margin-block-start:.4rem;line-height:1.4;
 }
