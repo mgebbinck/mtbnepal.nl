@@ -68,6 +68,8 @@ p{margin:0 0 1.1em}
 .eyebrow{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);margin-block-end:.9rem}
 .lead{font-size:1.14rem;color:var(--text-soft);max-width:64ch}
 .section-head{max-width:70ch;margin-block-end:2.6rem}
+.section-head--album{max-width:none;margin-block-end:.75rem}
+.section-head--album .lead{max-width:none}
 .section-head--video{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,340px);gap:clamp(1.5rem,4vw,3rem);max-width:none;align-items:start}
 .section-head__trustpilot-link{display:inline-flex;margin-block-start:.9rem;margin-block-end:.5rem}
 .section-head__trustpilot-link img{display:block;inline-size:160px;max-inline-size:100%;block-size:auto}
