@@ -69,8 +69,8 @@ p{margin:0 0 1.1em}
 .lead{font-size:1.14rem;color:var(--text-soft);max-width:64ch}
 .section-head{max-width:70ch;margin-block-end:2.6rem}
 .section-head--video{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,340px);gap:clamp(1.5rem,4vw,3rem);max-width:none;align-items:start}
-.section-head__trustpilot-link{display:inline-flex;margin-block-start:.9rem;padding:.3rem;border-radius:4px;background:#fff}
-.section-head__trustpilot-link img{display:block;inline-size:240px;max-inline-size:100%;block-size:auto}
+.section-head__trustpilot-link{display:inline-flex;margin-block-start:.9rem;margin-block-end:.5rem}
+.section-head__trustpilot-link img{display:block;inline-size:160px;max-inline-size:100%;block-size:auto}
 .section-head__video{margin:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
 .section-head__video figcaption{padding:.75rem 1.1rem;font-size:.85rem;color:var(--text-soft)}
 @media (max-width:760px){.section-head--video{grid-template-columns:1fr}.section-head__video{inline-size:min(100%,340px);justify-self:center}}
